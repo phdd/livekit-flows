@@ -142,6 +142,7 @@ export function useFlows() {
     flows.value.push({ ...data, id, name })
     positionsByFlowId.value[id] = {}
     activeFlowId.value = id
+    return id
   }
 
   return {

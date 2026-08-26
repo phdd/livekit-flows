@@ -2,17 +2,20 @@
 import type { NavigationMenuItem } from '@nuxt/ui'
 import { useFlows } from '@/composables/useFlows'
 import { useFlowExport } from '@/composables/useFlowExport'
+import { useLocalFileSync } from '@/composables/useLocalFileSync'
 import FlowInspector from '@/components/FlowInspector.vue'
 import CodeExportModal from '@/components/CodeExportModal.vue'
 
 const open = ref(false)
 const flowsStore = useFlows()
 const flowExportStore = useFlowExport()
+const localFileSync = useLocalFileSync()
 
 const exportModalOpen = ref(false)
 const exportCode = ref('')
 const exportFormat = ref('')
 const exportFilename = ref('')
+const fileError = ref('')
 
 const flowLinks = computed(() => flowsStore.flows.value.map(flow => ({
   label: flow.name,
@@ -38,6 +41,28 @@ const groups = computed(() => [{
 const importFileRef = ref<HTMLInputElement>()
 function handleImport() {
   importFileRef.value?.click()
+}
+
+async function handleOpenYaml() {
+  fileError.value = ''
+  try {
+    await localFileSync.openYamlFile()
+  }
+  catch (error) {
+    if ((error as DOMException).name !== 'AbortError') {
+      fileError.value = error instanceof Error ? error.message : 'Failed to open YAML file.'
+    }
+  }
+}
+
+async function handleSave() {
+  fileError.value = ''
+  try {
+    await localFileSync.saveActiveFlow()
+  }
+  catch (error) {
+    fileError.value = error instanceof Error ? error.message : 'Failed to save YAML file.'
+  }
 }
 
 async function handleFileChange(event: Event) {
@@ -163,6 +188,28 @@ if (flowsStore.flows.value.length === 0) {
             <UButton
               size="sm"
               variant="soft"
+              :disabled="!localFileSync.canUseFileSystemAccess.value"
+              title="Open a YAML file and remember it for Save"
+              @click="handleOpenYaml"
+            >
+              <UIcon name="i-heroicons-folder-open" />
+              Open
+            </UButton>
+
+            <UButton
+              size="sm"
+              variant="soft"
+              :disabled="!localFileSync.canSave.value"
+              :title="localFileSync.activeFileName.value ? `Save to ${localFileSync.activeFileName.value}` : 'Open a local YAML file first'"
+              @click="handleSave"
+            >
+              <UIcon name="i-heroicons-arrow-down-tray" />
+              Save{{ localFileSync.activeFileName.value ? ` ${localFileSync.activeFileName.value}` : '' }}
+            </UButton>
+
+            <UButton
+              size="sm"
+              variant="soft"
               @click="handleImport"
             >
               <UIcon name="i-heroicons-arrow-up-tray" />
@@ -205,6 +252,15 @@ if (flowsStore.flows.value.length === 0) {
             </UButton>
           </template>
         </UDashboardNavbar>
+
+        <UAlert
+          v-if="fileError"
+          class="m-4"
+          color="error"
+          variant="soft"
+          :title="fileError"
+          @close="fileError = ''"
+        />
 
         <slot />
       </UDashboardPanel>
