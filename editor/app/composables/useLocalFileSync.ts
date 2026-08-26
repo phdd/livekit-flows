@@ -103,7 +103,7 @@ export function useLocalFileSync() {
 
     const writable = await handle.createWritable()
     try {
-      await writable.write(String(document))
+      await writable.write(document.toString({ lineWidth: 0 }))
     }
     finally {
       await writable.close()

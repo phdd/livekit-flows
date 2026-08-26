@@ -13,7 +13,7 @@ export function useExport() {
       ...(positions && { editor: { positions } }),
     }
 
-    return format === 'yaml' ? YAML.stringify(payload) : JSON.stringify(payload, null, 2)
+    return format === 'yaml' ? YAML.stringify(payload, { lineWidth: 0 }) : JSON.stringify(payload, null, 2)
   }
 
   const generateWorkerCode = (flow: ConversationFlow): string => {
