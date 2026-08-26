@@ -1,15 +1,16 @@
 import YAML from 'yaml'
-import type { ConversationFlow } from '@/types/flow'
+import type { ConversationFlow, NodePositionMap } from '@/types/flow'
 import { workerTemplate } from '@/templates/workerTemplate'
 
 export function useExport() {
-  const generateFlowContent = (flow: ConversationFlow, format: 'json' | 'yaml'): string => {
-    const payload: ConversationFlow = {
+  const generateFlowContent = (flow: ConversationFlow, format: 'json' | 'yaml', positions?: NodePositionMap): string => {
+    const payload = {
       system_prompt: flow.system_prompt,
       initial_node: flow.initial_node,
       nodes: flow.nodes,
       actions: flow.actions || [],
       environment_variables: flow.environment_variables || {},
+      ...(positions && { editor: { positions } }),
     }
 
     return format === 'yaml' ? YAML.stringify(payload) : JSON.stringify(payload, null, 2)

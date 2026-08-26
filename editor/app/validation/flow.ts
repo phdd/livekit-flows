@@ -38,17 +38,22 @@ export const FlowNodeSchema = object({
   actions: optional(array(ActionTriggerSchema)),
 })
 
+export const NodePositionSchema = object({
+  x: number(),
+  y: number(),
+})
+
+export const EditorMetadataSchema = object({
+  positions: optional(record(string(), NodePositionSchema)),
+})
+
 export const ConversationFlowSchema = object({
   system_prompt: pipe(string(), minLength(0)),
   initial_node: string(),
   nodes: array(FlowNodeSchema),
   actions: optional(array(CustomActionSchema)),
   environment_variables: optional(record(string(), string())),
-})
-
-export const NodePositionSchema = object({
-  x: number(),
-  y: number(),
+  editor: optional(EditorMetadataSchema),
 })
 
 export const FlowRecordSchema = object({

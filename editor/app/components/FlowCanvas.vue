@@ -34,9 +34,10 @@ watch(
       edges.value = []
       return
     }
-    const { nodes: n, edges: e } = schemaToCanvas(f, flows.activePositions.value)
+    const { nodes: n, edges: e, positions } = schemaToCanvas(f, flows.activePositions.value)
     nodes.value = n
     edges.value = e
+    flows.setPositions(f.id, positions)
   },
   { immediate: true },
 )

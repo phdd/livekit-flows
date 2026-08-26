@@ -133,14 +133,14 @@ export function useFlows() {
     positionsByFlowId.value[activeFlowId.value] = newMap
   }
 
-  async function importFlowFromFile(file: File) {
+  async function importFlowFromFile(file: File, importedData?: ConversationFlow) {
     const text = await file.text()
     const isYaml = /\.(yaml|yml)$/i.test(file.name) || /^[\s\S]*:\s*[\s\S]*$/m.test(text)
-    const data = isYaml ? YAML.parse(text) : JSON.parse(text)
+    const data = importedData || (isYaml ? YAML.parse(text) : JSON.parse(text))
     const id = generateId('flow')
     const name = file.name.replace(/\.(json|ya?ml)$/i, '')
     flows.value.push({ ...data, id, name })
-    positionsByFlowId.value[id] = {}
+    positionsByFlowId.value[id] = data.editor?.positions || {}
     activeFlowId.value = id
     return id
   }

@@ -10,7 +10,7 @@ export function useFlowExport() {
 
   const getFlowContent = (format: 'json' | 'yaml') => {
     if (!activeFlow.value) return ''
-    return exportUtil.generateFlowContent(activeFlow.value, format)
+    return exportUtil.generateFlowContent(activeFlow.value, format, flowsStore.activePositions.value)
   }
 
   const exportActiveFlow = (format: 'json' | 'yaml') => {
