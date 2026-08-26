@@ -5,6 +5,21 @@ import { useFlows } from './useFlows'
 const fileHandles = shallowReactive(new Map<string, FileSystemFileHandle>())
 const fileDocuments = new Map<string, Document>()
 const originalFlows = new Map<string, ConversationFlow>()
+const FILE_BACKED_FLOWS_KEY = 'file-backed-flow-ids'
+
+function removeOrphanedFileFlows(flowsStore: ReturnType<typeof useFlows>) {
+  if (typeof window === 'undefined') return
+
+  const flowIds = JSON.parse(window.sessionStorage.getItem(FILE_BACKED_FLOWS_KEY) || '[]') as string[]
+  flowIds.forEach(id => flowsStore.deleteFlow(id))
+  window.sessionStorage.removeItem(FILE_BACKED_FLOWS_KEY)
+}
+
+function rememberFileBackedFlow(flowId: string) {
+  const flowIds = JSON.parse(window.sessionStorage.getItem(FILE_BACKED_FLOWS_KEY) || '[]') as string[]
+  if (!flowIds.includes(flowId)) flowIds.push(flowId)
+  window.sessionStorage.setItem(FILE_BACKED_FLOWS_KEY, JSON.stringify(flowIds))
+}
 
 function flowData(flow: ConversationFlow) {
   return {
@@ -41,6 +56,7 @@ function patchDocument(document: Document, flow: ConversationFlow, original: Con
 
 export function useLocalFileSync() {
   const flowsStore = useFlows()
+  removeOrphanedFileFlows(flowsStore)
   const canUseFileSystemAccess = computed(() => typeof window !== 'undefined' && 'showOpenFilePicker' in window)
   const activeFileName = computed(() => {
     const id = flowsStore.activeFlowId.value
@@ -68,6 +84,7 @@ export function useLocalFileSync() {
     fileHandles.set(flowId, handle)
     fileDocuments.set(flowId, document)
     originalFlows.set(flowId, cloneFlowData(data))
+    rememberFileBackedFlow(flowId)
   }
 
   async function saveActiveFlow() {
