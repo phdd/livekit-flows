@@ -129,18 +129,18 @@ const usageHint = 'Reference these variables in actions using {{VAR_NAME}} synta
 
 <template>
   <div class="space-y-8">
-    <UCard class="border-0 shadow-sm bg-white">
+    <UCard class="border-0 shadow-sm bg-elevated">
       <template #header>
         <div class="flex items-center gap-3">
           <UIcon
             name="i-heroicons-information-circle"
-            class="h-5 w-5 text-blue-600"
+            class="h-5 w-5 text-info"
           />
           <div>
-            <h4 class="text-base font-semibold text-gray-900">
+            <h4 class="text-base font-semibold text-highlighted">
               Basic Information
             </h4>
-            <p class="text-sm text-gray-600 mt-1">
+            <p class="text-sm text-muted mt-1">
               Configure the fundamental properties of your conversation flow
             </p>
           </div>
@@ -173,7 +173,7 @@ const usageHint = 'Reference these variables in actions using {{VAR_NAME}} synta
             size="lg"
             class="font-mono text-sm w-full"
           />
-          <div class="text-xs text-gray-500 mt-2">
+          <div class="text-xs text-muted mt-2">
             💡 Tip: Be specific about the assistant's role, tone, and any special instructions
           </div>
         </UFormField>
@@ -189,26 +189,26 @@ const usageHint = 'Reference these variables in actions using {{VAR_NAME}} synta
             placeholder="Select which node should start the conversation"
             size="lg"
           />
-          <div class="text-xs text-gray-500 mt-2">
+          <div class="text-xs text-muted mt-2">
             🔄 This is where users will begin their journey through your flow
           </div>
         </UFormField>
       </div>
     </UCard>
 
-    <UCard class="border-0 shadow-sm bg-white">
+    <UCard class="border-0 shadow-sm bg-elevated">
       <template #header>
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-3">
             <UIcon
               name="i-heroicons-variable"
-              class="h-5 w-5 text-green-600"
+              class="h-5 w-5 text-success"
             />
             <div>
-              <h4 class="text-base font-semibold text-gray-900">
+              <h4 class="text-base font-semibold text-highlighted">
                 Environment Variables
               </h4>
-              <p class="text-sm text-gray-600 mt-1">
+              <p class="text-sm text-muted mt-1">
                 Define variables that can be used throughout your flow
               </p>
             </div>
@@ -231,12 +231,12 @@ const usageHint = 'Reference these variables in actions using {{VAR_NAME}} synta
       >
         <UIcon
           name="i-heroicons-variable"
-          class="mx-auto h-12 w-12 text-gray-300 mb-4"
+          class="mx-auto h-12 w-12 text-dimmed mb-4"
         />
-        <h5 class="text-sm font-medium text-gray-900 mb-2">
+        <h5 class="text-sm font-medium text-highlighted mb-2">
           No environment variables
         </h5>
-        <p class="text-sm text-gray-500 mb-4">
+        <p class="text-sm text-muted mb-4">
           Add variables to store reusable values like API keys, URLs, or configuration settings
         </p>
         <UButton
@@ -256,7 +256,7 @@ const usageHint = 'Reference these variables in actions using {{VAR_NAME}} synta
         <div
           v-for="(item, index) in envVarList"
           :key="index"
-          class="group relative bg-gray-50 rounded-lg p-4 border border-gray-200 hover:border-gray-300 transition-colors"
+          class="group relative bg-muted/40 rounded-lg p-4 border border-default hover:border-accented transition-colors"
         >
           <div class="flex items-start gap-4">
             <div class="flex-1 min-w-0">
@@ -269,7 +269,7 @@ const usageHint = 'Reference these variables in actions using {{VAR_NAME}} synta
                     class="w-full font-mono text-sm font-medium"
                   />
                 </div>
-                <div class="text-gray-400 text-sm font-mono px-2">
+                <div class="text-dimmed text-sm font-mono px-2">
                   =
                 </div>
                 <div class="flex-1">
@@ -295,25 +295,25 @@ const usageHint = 'Reference these variables in actions using {{VAR_NAME}} synta
           </div>
         </div>
 
-        <div class="text-xs text-gray-500 bg-blue-50 p-3 rounded-lg">
+        <div class="text-xs text-info bg-info/10 p-3 rounded-lg">
           💡 <strong>Usage:</strong> {{ usageHint }}
         </div>
       </div>
     </UCard>
 
-    <UCard class="border-0 shadow-sm bg-white">
+    <UCard class="border-0 shadow-sm bg-elevated">
       <template #header>
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-3">
             <UIcon
               name="i-heroicons-cog-6-tooth"
-              class="h-5 w-5 text-purple-600"
+              class="h-5 w-5 text-secondary"
             />
             <div>
-              <h4 class="text-base font-semibold text-gray-900">
+              <h4 class="text-base font-semibold text-highlighted">
                 Global Actions
               </h4>
-              <p class="text-sm text-gray-600 mt-1">
+              <p class="text-sm text-muted mt-1">
                 Define reusable actions that can be triggered from anywhere in your flow
               </p>
             </div>
@@ -336,12 +336,12 @@ const usageHint = 'Reference these variables in actions using {{VAR_NAME}} synta
       >
         <UIcon
           name="i-heroicons-cog-6-tooth"
-          class="mx-auto h-12 w-12 text-gray-300 mb-4"
+          class="mx-auto h-12 w-12 text-dimmed mb-4"
         />
-        <h5 class="text-sm font-medium text-gray-900 mb-2">
+        <h5 class="text-sm font-medium text-highlighted mb-2">
           No global actions
         </h5>
-        <p class="text-sm text-gray-500 mb-4">
+        <p class="text-sm text-muted mb-4">
           Actions allow you to make HTTP requests, process data, and integrate with external services
         </p>
         <UButton

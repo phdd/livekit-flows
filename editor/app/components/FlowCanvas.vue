@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { VueFlow, type Node, type Edge, type Connection } from '@vue-flow/core'
 import { Background } from '@vue-flow/background'
 import { Controls } from '@vue-flow/controls'
@@ -16,6 +16,9 @@ import '@vue-flow/minimap/dist/style.css'
 import { useSelection } from '@/composables/useSelection'
 
 const selection = useSelection()
+const colorMode = useColorMode()
+
+const gridColor = computed(() => colorMode.value === 'dark' ? '#ffffff14' : '#64748b26')
 
 type SelectableNode = Node & { selected?: boolean }
 
@@ -150,8 +153,8 @@ function onKeyDown(event: KeyboardEvent) {
       @keydown="onKeyDown"
     >
       <Background
-        pattern-color="#f0f0f0"
-        :gap="20"
+        :pattern-color="gridColor"
+        :gap="24"
       />
       <Controls />
       <MiniMap />

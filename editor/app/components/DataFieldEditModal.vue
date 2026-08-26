@@ -47,10 +47,10 @@ function cancel() {
   >
     <template #header>
       <div>
-        <h3 class="text-lg font-semibold text-gray-900">
+        <h3 class="text-lg font-semibold text-highlighted">
           Edit Data Field
         </h3>
-        <p class="text-sm text-gray-500 mt-1">
+        <p class="text-sm text-muted mt-1">
           Configure the details for {{ localField.name || 'this field' }}
         </p>
       </div>
@@ -97,12 +97,12 @@ function cancel() {
             :rows="3"
             class="w-full"
           />
-          <div class="text-xs text-gray-500 mt-2">
+          <div class="text-xs text-muted mt-2">
             💡 This text will be shown to the user as a prompt
           </div>
         </UFormField>
 
-        <div class="pt-4 border-t border-gray-200">
+        <div class="pt-4 border-t border-default">
           <USwitch
             v-model="localField.required"
             label="Required Field"
@@ -110,17 +110,17 @@ function cancel() {
           />
         </div>
 
-        <div class="bg-orange-50 p-4 rounded-lg">
+        <div class="bg-warning/10 p-4 rounded-lg text-warning">
           <div class="flex items-start gap-3">
             <UIcon
               name="i-heroicons-information-circle"
-              class="h-5 w-5 text-orange-600 flex-shrink-0 mt-0.5"
+              class="h-5 w-5 flex-shrink-0 mt-0.5"
             />
-            <div class="text-sm text-orange-900">
+            <div class="text-sm">
               <p class="font-medium mb-1">
                 Data Collection Flow
               </p>
-              <p class="text-xs text-orange-800">
+              <p class="text-xs text-warning">
                 When a user reaches this edge, they will be prompted to provide this information. Required fields must be completed before the conversation can continue along this path.
               </p>
             </div>

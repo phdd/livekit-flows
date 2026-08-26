@@ -211,7 +211,10 @@ if (flowsStore.flows.value.length === 0) {
 
       <UDashboardPanel
         id="property-editor"
-        class="flex-grow-2"
+        resizable
+        :min-size="24"
+        :default-size="40"
+        :max-size="64"
       >
         <FlowInspector />
       </UDashboardPanel>

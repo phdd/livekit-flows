@@ -136,18 +136,18 @@ function removeNodeAction(index: number) {
 
 <template>
   <div class="space-y-8">
-    <UCard class="border-0 shadow-sm bg-white">
+    <UCard class="border-0 shadow-sm bg-elevated">
       <template #header>
         <div class="flex items-center gap-3">
           <UIcon
             name="i-heroicons-cube"
-            class="h-5 w-5 text-green-600"
+            class="h-5 w-5 text-success"
           />
           <div>
-            <h4 class="text-base font-semibold text-gray-900">
+            <h4 class="text-base font-semibold text-highlighted">
               Node Configuration
             </h4>
-            <p class="text-sm text-gray-600 mt-1">
+            <p class="text-sm text-muted mt-1">
               Define how this conversation node behaves and interacts with users
             </p>
           </div>
@@ -197,7 +197,7 @@ function removeNodeAction(index: number) {
             size="lg"
             class="font-mono text-sm w-full"
           />
-          <div class="text-xs text-gray-500 mt-2">
+          <div class="text-xs text-muted mt-2">
             💡 Be specific about the node's purpose, tone, and any special handling needed
           </div>
         </UFormField>
@@ -215,7 +215,7 @@ function removeNodeAction(index: number) {
             size="lg"
             class="w-full"
           />
-          <div class="text-xs text-gray-500 mt-2">
+          <div class="text-xs text-muted mt-2">
             📝 This exact text will be shown to the user instead of an AI-generated response
           </div>
         </UFormField>
@@ -230,7 +230,7 @@ function removeNodeAction(index: number) {
               label="Final Node"
               description="When enabled, this node ends the conversation after processing"
             />
-            <div class="text-xs text-gray-500 bg-amber-50 p-3 rounded-lg">
+            <div class="text-xs text-warning bg-warning/10 p-3 rounded-lg">
               ⚠️ <strong>Final nodes:</strong> Mark this node as final if it should terminate the conversation (e.g., goodbye messages, confirmations)
             </div>
           </div>
@@ -239,18 +239,18 @@ function removeNodeAction(index: number) {
     </UCard>
 
     <!-- Node Actions -->
-    <UCard class="border-0 shadow-sm bg-white">
+    <UCard class="border-0 shadow-sm bg-elevated">
       <template #header>
         <div class="flex items-center gap-3">
           <UIcon
             name="i-heroicons-play"
-            class="h-5 w-5 text-blue-600"
+            class="h-5 w-5 text-info"
           />
           <div class="flex-1">
-            <h4 class="text-base font-semibold text-gray-900">
+            <h4 class="text-base font-semibold text-highlighted">
               Node Actions
             </h4>
-            <p class="text-sm text-gray-600 mt-1">
+            <p class="text-sm text-muted mt-1">
               Configure actions to trigger at specific points in this node's lifecycle
             </p>
           </div>
@@ -272,12 +272,12 @@ function removeNodeAction(index: number) {
       >
         <UIcon
           name="i-heroicons-play"
-          class="mx-auto h-12 w-12 text-gray-300 mb-4"
+          class="mx-auto h-12 w-12 text-dimmed mb-4"
         />
-        <h5 class="text-sm font-medium text-gray-900 mb-2">
+        <h5 class="text-sm font-medium text-highlighted mb-2">
           No actions configured
         </h5>
-        <p class="text-sm text-gray-500 mb-4">
+        <p class="text-sm text-muted mb-4">
           Actions can be triggered when entering or exiting this node
         </p>
         <UButton
@@ -297,7 +297,7 @@ function removeNodeAction(index: number) {
         <div
           v-for="(action, index) in nodeActions"
           :key="index"
-          class="group relative bg-gray-50 rounded-lg p-4 border border-gray-200 hover:border-gray-300 transition-colors"
+          class="group relative bg-muted/40 rounded-lg p-4 border border-default hover:border-accented transition-colors"
         >
           <div class="flex items-start gap-4">
             <div class="flex-1 min-w-0">
@@ -327,7 +327,7 @@ function removeNodeAction(index: number) {
                 </UFormField>
               </div>
 
-              <div class="mt-3 text-xs text-gray-500 bg-blue-50 p-2 rounded">
+              <div class="mt-3 text-xs text-info bg-info/10 p-2 rounded">
                 <template v-if="action.trigger_type === 'on_enter'">
                   🔄 <strong>On Enter:</strong> Runs when a user first reaches this node
                 </template>
@@ -350,7 +350,7 @@ function removeNodeAction(index: number) {
           </div>
         </div>
 
-        <div class="text-xs text-gray-500 bg-green-50 p-3 rounded-lg">
+        <div class="text-xs text-success bg-success/10 p-3 rounded-lg">
           💡 <strong>Action Flow:</strong> Actions run in the order they appear above. Use trigger points to control timing.
         </div>
       </div>

@@ -66,18 +66,18 @@ const propertyCount = computed(() => {
 
 <template>
   <div class="space-y-8">
-    <UCard class="border-0 shadow-sm bg-white">
+    <UCard class="border-0 shadow-sm bg-elevated">
       <template #header>
         <div class="flex items-center gap-3">
           <UIcon
             name="i-heroicons-arrow-right"
-            class="h-5 w-5 text-purple-600"
+            class="h-5 w-5 text-secondary"
           />
           <div>
-            <h4 class="text-base font-semibold text-gray-900">
+            <h4 class="text-base font-semibold text-highlighted">
               Edge Configuration
             </h4>
-            <p class="text-sm text-gray-600 mt-1">
+            <p class="text-sm text-muted mt-1">
               Define the transition logic and data collection for this connection
             </p>
           </div>
@@ -100,24 +100,24 @@ const propertyCount = computed(() => {
       </div>
     </UCard>
 
-    <UCard class="border-0 shadow-sm bg-white">
+    <UCard class="border-0 shadow-sm bg-elevated">
       <template #header>
         <div class="flex items-center gap-3">
           <UIcon
             name="i-heroicons-clipboard-document-list"
-            class="h-5 w-5 text-orange-600"
+            class="h-5 w-5 text-warning"
           />
           <div class="flex-1">
-            <h4 class="text-base font-semibold text-gray-900">
+            <h4 class="text-base font-semibold text-highlighted">
               Input Schema
               <span
                 v-if="propertyCount > 0"
-                class="ml-2 text-sm font-normal text-gray-500"
+                class="ml-2 text-sm font-normal text-muted"
               >
                 ({{ propertyCount }} {{ propertyCount === 1 ? 'property' : 'properties' }})
               </span>
             </h4>
-            <p class="text-sm text-gray-600 mt-1">
+            <p class="text-sm text-muted mt-1">
               Define data to collect from the user using JSON Schema
             </p>
           </div>
@@ -130,7 +130,7 @@ const propertyCount = computed(() => {
         @update="updateSchema"
       />
 
-      <div class="mt-4 text-xs text-gray-500 bg-orange-50 p-3 rounded-lg">
+      <div class="mt-4 text-xs text-warning bg-warning/10 p-3 rounded-lg">
         📝 <strong>Input Schema:</strong> Define the structure and validation rules for data collected from users. Uses JSON Schema format for flexible validation.
       </div>
     </UCard>

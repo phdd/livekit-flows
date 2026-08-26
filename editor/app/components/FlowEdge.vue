@@ -57,8 +57,8 @@ function selectEdge() {
         :class="[
           'nodrag nopan border rounded px-2 py-1 text-xs cursor-pointer max-w-32 text-center break-words whitespace-pre-wrap',
           isSelected
-            ? 'bg-blue-50 border-blue-300 text-blue-800'
-            : 'bg-white border-gray-300 hover:bg-gray-50',
+            ? 'bg-primary/10 border-primary/40 text-primary'
+            : 'bg-elevated border-default hover:bg-accented',
         ]"
         @click="selectEdge"
       >

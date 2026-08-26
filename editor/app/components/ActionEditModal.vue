@@ -82,10 +82,10 @@ const urlHint = 'Use {{VARIABLE_NAME}} to reference environment variables'
   >
     <template #header>
       <div>
-        <h3 class="text-lg font-semibold text-gray-900">
+        <h3 class="text-lg font-semibold text-highlighted">
           Edit Action
         </h3>
-        <p class="text-sm text-gray-500 mt-1">
+        <p class="text-sm text-muted mt-1">
           Configure the details for {{ localAction.name || 'this action' }}
         </p>
       </div>
@@ -147,10 +147,10 @@ const urlHint = 'Use {{VARIABLE_NAME}} to reference environment variables'
         </UFormField>
 
         <div>
-          <h6 class="text-sm font-medium text-gray-900 mb-4 flex items-center gap-2">
+          <h6 class="text-sm font-medium text-highlighted mb-4 flex items-center gap-2">
             <UIcon
               name="i-heroicons-globe-alt"
-              class="h-4 w-4 text-gray-600"
+              class="h-4 w-4 text-muted"
             />
             Request Configuration
           </h6>
@@ -167,7 +167,7 @@ const urlHint = 'Use {{VARIABLE_NAME}} to reference environment variables'
                 size="md"
                 class="w-full"
               />
-              <div class="text-xs text-gray-500 mt-2">
+              <div class="text-xs text-muted mt-2">
                 💡 {{ urlHint }}
               </div>
             </UFormField>
@@ -200,10 +200,10 @@ const urlHint = 'Use {{VARIABLE_NAME}} to reference environment variables'
         </div>
 
         <div v-if="localAction.method === 'POST' || localAction.method === 'PUT' || localAction.method === 'PATCH'">
-          <h6 class="text-sm font-medium text-gray-900 mb-4 flex items-center gap-2">
+          <h6 class="text-sm font-medium text-highlighted mb-4 flex items-center gap-2">
             <UIcon
               name="i-heroicons-document-text"
-              class="h-4 w-4 text-gray-600"
+              class="h-4 w-4 text-muted"
             />
             Request Body
           </h6>
@@ -219,7 +219,7 @@ const urlHint = 'Use {{VARIABLE_NAME}} to reference environment variables'
               :rows="4"
               class="font-mono text-sm w-full"
             />
-            <div class="text-xs text-gray-500 mt-2">
+            <div class="text-xs text-muted mt-2">
               📝 Supports JSON and variable interpolation
             </div>
           </UFormField>
@@ -227,10 +227,10 @@ const urlHint = 'Use {{VARIABLE_NAME}} to reference environment variables'
 
         <div>
           <div class="flex items-center justify-between mb-4">
-            <h6 class="text-sm font-medium text-gray-900 flex items-center gap-2">
+            <h6 class="text-sm font-medium text-highlighted flex items-center gap-2">
               <UIcon
                 name="i-heroicons-bars-3"
-                class="h-4 w-4 text-gray-600"
+                class="h-4 w-4 text-muted"
               />
               HTTP Headers
             </h6>
@@ -247,17 +247,17 @@ const urlHint = 'Use {{VARIABLE_NAME}} to reference environment variables'
 
           <div
             v-if="headersList.length === 0"
-            class="text-center py-6 bg-gray-50 rounded-lg"
+            class="text-center py-6 bg-muted/40 rounded-lg"
           >
             <UIcon
               name="i-heroicons-bars-3"
-              class="mx-auto h-8 w-8 text-gray-300 mb-2"
+              class="mx-auto h-8 w-8 text-dimmed mb-2"
             />
-            <p class="text-sm text-gray-500">
+            <p class="text-sm text-muted">
               No headers configured
             </p>
-            <p class="text-xs text-gray-400 mt-1">
-              Add headers like <code class="bg-white px-1 py-0.5 rounded text-xs">Authorization: Bearer token</code>
+            <p class="text-xs text-dimmed mt-1">
+              Add headers like <code class="bg-elevated px-1 py-0.5 rounded text-xs">Authorization: Bearer token</code>
             </p>
           </div>
 
@@ -268,7 +268,7 @@ const urlHint = 'Use {{VARIABLE_NAME}} to reference environment variables'
             <div
               v-for="(header, headerIndex) in headersList"
               :key="headerIndex"
-              class="group p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+              class="group p-3 bg-muted/40 rounded-lg hover:bg-accented transition-colors"
             >
               <div class="flex items-center gap-3">
                 <div class="flex-1 min-w-0">
@@ -281,7 +281,7 @@ const urlHint = 'Use {{VARIABLE_NAME}} to reference environment variables'
                         class="w-full font-mono text-xs font-medium"
                       />
                     </div>
-                    <div class="text-gray-400 text-xs font-mono px-2">
+                    <div class="text-dimmed text-xs font-mono px-2">
                       :
                     </div>
                     <div class="flex-1">

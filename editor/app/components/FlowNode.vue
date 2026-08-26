@@ -24,18 +24,18 @@ function deleteNode() {
     ]"
   >
     <div
-      class="bg-white  border border-gray-200 rounded-lg  w-full h-full"
+      class="bg-elevated border border-default rounded-lg w-full h-full"
       :class="{ 'ring-2 ring-blue-500 shadow-lg': props.selected }"
     >
       <div class="p-3">
-        <div class="font-semibold text-sm text-gray-800 leading-tight">
+        <div class="font-semibold text-sm text-highlighted leading-tight">
           {{ props.data?.name }}
         </div>
 
         <div class="mt-1 min-h-[1.5rem]">
           <div
             v-if="props.data?.instruction && !props.data?.static_text"
-            class="text-xs text-gray-700 leading-relaxed overflow-hidden"
+            class="text-xs text-toned leading-relaxed overflow-hidden"
             :style="{
               'display': '-webkit-box',
               '-webkit-line-clamp': '3',
@@ -47,7 +47,7 @@ function deleteNode() {
 
           <div
             v-if="props.data?.static_text"
-            class="text-xs text-gray-700 leading-relaxed overflow-hidden"
+            class="text-xs text-toned leading-relaxed overflow-hidden"
             :style="{
               'display': '-webkit-box',
               '-webkit-line-clamp': '3',
@@ -59,7 +59,7 @@ function deleteNode() {
 
           <div
             v-if="!props.data?.instruction && !props.data?.static_text"
-            class="text-xs text-gray-400 italic leading-relaxed"
+            class="text-xs text-dimmed italic leading-relaxed"
           >
             No response configured
           </div>

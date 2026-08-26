@@ -14,7 +14,7 @@ const emit = defineEmits<{
 
 <template>
   <div
-    class="group relative bg-white rounded-lg p-4 border border-gray-200 hover:border-gray-300 hover:shadow-sm transition-all cursor-pointer"
+    class="group relative bg-elevated rounded-lg p-4 border border-default hover:border-accented hover:shadow-sm transition-all cursor-pointer"
     @click="emit('edit')"
   >
     <div class="flex items-start justify-between gap-3">
@@ -22,12 +22,12 @@ const emit = defineEmits<{
         <div class="flex-shrink-0 mt-0.5">
           <UIcon
             name="i-heroicons-cog-6-tooth"
-            class="h-5 w-5 text-purple-600"
+            class="h-5 w-5 text-secondary"
           />
         </div>
         <div class="flex-1 min-w-0">
           <div class="flex items-center gap-2 mb-1">
-            <h5 class="text-sm font-semibold text-gray-900 truncate">
+            <h5 class="text-sm font-semibold text-highlighted truncate">
               {{ action.name || `Action ${index + 1}` }}
             </h5>
             <UBadge
@@ -38,16 +38,16 @@ const emit = defineEmits<{
               {{ action.method }}
             </UBadge>
           </div>
-          <p class="text-xs font-mono text-gray-500 truncate mb-2">
+          <p class="text-xs font-mono text-muted truncate mb-2">
             {{ action.id }}
           </p>
           <p
             v-if="action.description"
-            class="text-xs text-gray-600 line-clamp-2"
+            class="text-xs text-toned line-clamp-2"
           >
             {{ action.description }}
           </p>
-          <div class="mt-2 flex items-center gap-2 text-xs text-gray-500">
+          <div class="mt-2 flex items-center gap-2 text-xs text-muted">
             <UIcon
               name="i-heroicons-globe-alt"
               class="h-3 w-3"

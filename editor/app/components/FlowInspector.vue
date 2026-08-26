@@ -13,7 +13,7 @@ const showEdgeDetails = computed(() => !!selection.selectedEdgeId.value)
 </script>
 
 <template>
-  <div class="h-full flex flex-col bg-gray-50">
+  <div class="h-full flex flex-col bg-muted/30">
     <div class="flex-1 overflow-y-auto">
       <template v-if="showFlowDetails">
         <FlowProperties />
@@ -28,13 +28,13 @@ const showEdgeDetails = computed(() => !!selection.selectedEdgeId.value)
       </template>
 
       <template v-else>
-        <div class="flex items-center justify-center h-full text-gray-500">
+        <div class="flex items-center justify-center h-full text-muted">
           <div class="text-center">
             <UIcon
               name="i-heroicons-cursor-arrow-rays"
-              class="mx-auto h-12 w-12 text-gray-400 mb-4"
+              class="mx-auto h-12 w-12 text-dimmed mb-4"
             />
-            <h3 class="text-lg font-medium text-gray-900 mb-2">
+            <h3 class="text-lg font-medium text-highlighted mb-2">
               No Selection
             </h3>
             <p class="text-sm">

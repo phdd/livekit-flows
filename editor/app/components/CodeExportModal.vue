@@ -9,13 +9,13 @@
     }"
   >
     <template #header>
-      <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
+      <h3 class="text-lg font-semibold text-highlighted">
         {{ format.toUpperCase() }} Export
       </h3>
     </template>
 
     <template #body>
-      <pre class="bg-gray-700 text-gray-100 p-4 rounded-none overflow-x-auto text-sm font-mono max-h-96 overflow-y-auto w-full"><code>{{ code }}</code></pre>
+      <pre class="bg-inverted text-inverted p-4 rounded-none overflow-x-auto text-sm font-mono max-h-96 overflow-y-auto w-full"><code>{{ code }}</code></pre>
     </template>
 
     <template #footer>
