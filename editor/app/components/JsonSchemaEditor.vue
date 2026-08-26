@@ -3,7 +3,7 @@
     <div
       ref="editorContainer"
       class="border rounded-lg overflow-hidden min-h-[400px]"
-      :class="validationError ? 'border-red-500' : 'border-gray-300'"
+      :class="validationError ? 'border-error' : 'border-default'"
       @keydown.stop
       @keyup.stop
       @keypress.stop
@@ -11,7 +11,7 @@
 
     <div
       v-if="validationError"
-      class="mt-2 p-2 text-sm text-red-600 bg-red-50 rounded"
+      class="mt-2 p-2 text-sm text-error bg-error/10 rounded"
     >
       {{ validationError }}
     </div>
@@ -19,7 +19,7 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import type { init } from 'modern-monaco'
 import { formatJsonSchema, validateJsonSchema } from '@/composables/useSchemaConverter'
 
@@ -36,9 +36,12 @@ const emit = defineEmits<{
 
 const editorContainer = ref<HTMLDivElement>()
 const validationError = ref<string>()
+const colorMode = useColorMode()
 
 let editor: IStandaloneCodeEditor | null = null
 let monaco: Monaco | null = null
+
+const editorTheme = computed(() => colorMode.value === 'dark' ? 'vs-dark' : 'vs')
 
 onMounted(async () => {
   if (!editorContainer.value)
@@ -51,7 +54,7 @@ onMounted(async () => {
   editor = monaco.editor.create(editorContainer.value, {
     value: formatJsonSchema(props.schema),
     language: 'json',
-    theme: 'vs',
+    theme: editorTheme.value,
     fontSize: 14,
     tabSize: 2,
     folding: false,
@@ -71,6 +74,10 @@ onMounted(async () => {
   editor.onDidChangeModelContent(() => {
     handleInput()
   })
+})
+
+watch(editorTheme, (theme) => {
+  monaco?.editor.setTheme(theme)
 })
 
 onUnmounted(() => {
