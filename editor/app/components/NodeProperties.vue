@@ -193,7 +193,7 @@ function removeNodeAction(index: number) {
           <UTextarea
             v-model="nodeInstruction"
             placeholder="Provide specific instructions for how the AI should respond at this point in the conversation..."
-            :rows="8"
+            :rows="15"
             size="lg"
             class="font-mono text-sm w-full"
           />

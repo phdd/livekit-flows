@@ -7,6 +7,7 @@ import FlowInspector from '@/components/FlowInspector.vue'
 import CodeExportModal from '@/components/CodeExportModal.vue'
 
 const open = ref(false)
+const collapsed = ref(false)
 const flowsStore = useFlows()
 const flowExportStore = useFlowExport()
 const localFileSync = useLocalFileSync()
@@ -142,6 +143,8 @@ if (flowsStore.flows.value.length === 0) {
       <UDashboardSidebar
         id="default"
         v-model:open="open"
+        v-model:collapsed="collapsed"
+        collapsible
         resizable
         :min-size="8"
         :default-size="10"
@@ -149,9 +152,21 @@ if (flowsStore.flows.value.length === 0) {
         class="bg-elevated/25"
         :ui="{ footer: 'lg:border-t lg:border-default' }"
       >
-        <template #default="{ collapsed }">
+        <template #header="{ collapsed: isCollapsed }">
+          <div class="flex items-center justify-between w-full">
+            <span
+              v-if="!isCollapsed"
+              class="font-semibold text-sm truncate"
+            >
+              Flows
+            </span>
+            <UDashboardSidebarCollapse class="ms-auto" />
+          </div>
+        </template>
+
+        <template #default="{ collapsed: isCollapsed }">
           <UDashboardSearchButton
-            :collapsed="collapsed"
+            :collapsed="isCollapsed"
             class="bg-transparent ring-default"
           />
 
@@ -171,21 +186,28 @@ if (flowsStore.flows.value.length === 0) {
                   class="w-full flex items-center gap-3 px-3 py-2 text-left text-sm rounded-md transition-colors hover:bg-gray-100 dark:hover:bg-gray-800"
                   :class="{
                     'bg-blue-50 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300': flowsStore.activeFlowId.value === flow.id,
+                    'justify-center px-2': isCollapsed,
                   }"
+                  :title="flow.name"
                   @click="flowsStore.selectFlow(flow.id)"
                 >
                   <UIcon
                     name="i-lucide-file-text"
                     class="h-4 w-4 flex-shrink-0"
                   />
-                  <span class="truncate flex-1">{{ flow.name }}</span>
+                  <span
+                    v-if="!isCollapsed"
+                    class="truncate flex-1"
+                  >
+                    {{ flow.name }}
+                  </span>
                 </button>
               </UContextMenu>
             </template>
           </div>
 
           <UNavigationMenu
-            :collapsed="collapsed"
+            :collapsed="isCollapsed"
             :items="links[1]"
             orientation="vertical"
             tooltip
