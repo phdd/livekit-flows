@@ -10,6 +10,7 @@ const open = ref(false)
 const flowsStore = useFlows()
 const flowExportStore = useFlowExport()
 const localFileSync = useLocalFileSync()
+const toast = useToast()
 
 const exportModalOpen = ref(false)
 const exportCode = ref('')
@@ -39,12 +40,14 @@ const groups = computed(() => [{
 }])
 
 const importFileRef = ref<HTMLInputElement>()
+
 function handleImport() {
   importFileRef.value?.click()
 }
 
 async function handleOpenYaml() {
   fileError.value = ''
+
   try {
     await localFileSync.openYamlFile()
   }
@@ -57,8 +60,14 @@ async function handleOpenYaml() {
 
 async function handleSave() {
   fileError.value = ''
+
   try {
     await localFileSync.saveActiveFlow()
+    toast.add({
+      title: 'Saved',
+      description: `${localFileSync.activeFileName.value || 'Flow'} was saved successfully.`,
+      color: 'success',
+    })
   }
   catch (error) {
     fileError.value = error instanceof Error ? error.message : 'Failed to save YAML file.'
@@ -68,6 +77,7 @@ async function handleSave() {
 async function handleFileChange(event: Event) {
   const target = event.target as HTMLInputElement
   const file = target.files?.[0]
+
   if (file) {
     try {
       await flowsStore.importFlowFromFile(file)
@@ -75,13 +85,14 @@ async function handleFileChange(event: Event) {
     }
     catch (error) {
       console.error('Failed to import flow:', error)
-      // TODO: Show error notification
+      fileError.value = error instanceof Error ? error.message : 'Failed to import flow.'
     }
   }
 }
 
 function handleExportJson() {
   const code = flowExportStore.getFlowContent('json')
+
   if (code) {
     exportCode.value = code
     exportFormat.value = 'json'
@@ -92,6 +103,7 @@ function handleExportJson() {
 
 function handleExportYaml() {
   const code = flowExportStore.getFlowContent('yaml')
+
   if (code) {
     exportCode.value = code
     exportFormat.value = 'yaml'
@@ -102,6 +114,7 @@ function handleExportYaml() {
 
 function handleExportWorkerCode() {
   const code = flowExportStore.getWorkerCode()
+
   if (code) {
     exportCode.value = code
     exportFormat.value = 'python'
@@ -125,10 +138,14 @@ if (flowsStore.flows.value.length === 0) {
 
 <template>
   <div>
-    <UDashboardGroup unit="rem">
+    <UDashboardGroup>
       <UDashboardSidebar
         id="default"
         v-model:open="open"
+        resizable
+        :min-size="8"
+        :default-size="10"
+        :max-size="20"
         class="bg-elevated/25"
         :ui="{ footer: 'lg:border-t lg:border-default' }"
       >
@@ -181,7 +198,11 @@ if (flowsStore.flows.value.length === 0) {
 
       <UDashboardPanel
         id="flow-editor"
-        class="flex-grow-3"
+        resizable
+        :min-size="35"
+        :default-size="55"
+        :max-size="75"
+        class="min-w-0"
       >
         <UDashboardNavbar title="Livekit Flows Editor">
           <template #right>
@@ -267,10 +288,7 @@ if (flowsStore.flows.value.length === 0) {
 
       <UDashboardPanel
         id="property-editor"
-        resizable
-        :min-size="24"
-        :default-size="40"
-        :max-size="64"
+        class="min-w-0"
       >
         <FlowInspector />
       </UDashboardPanel>

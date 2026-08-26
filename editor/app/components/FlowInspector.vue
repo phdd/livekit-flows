@@ -13,8 +13,8 @@ const showEdgeDetails = computed(() => !!selection.selectedEdgeId.value)
 </script>
 
 <template>
-  <div class="h-full flex flex-col bg-muted/30">
-    <div class="flex-1 overflow-y-auto">
+  <div class="h-full w-full min-w-0 flex flex-col bg-muted/30">
+    <div class="min-w-0 flex-1 overflow-x-hidden overflow-y-auto">
       <template v-if="showFlowDetails">
         <FlowProperties />
       </template>
